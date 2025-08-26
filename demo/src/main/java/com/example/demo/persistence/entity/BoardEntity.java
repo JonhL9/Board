@@ -1,0 +1,63 @@
+package com.example.demo.persistence.entity;
+
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.ToString;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Predicate;
+
+import static com.example.demo.persistence.entity.BoardColumnKindEnum.CANCEL;
+import static com.example.demo.persistence.entity.BoardColumnKindEnum.INITIAL;
+
+@Data
+public class BoardEntity {
+    private Long id;
+    private String name;
+    @ToString.Exclude
+    @EqualsAndHashCode.Exclude
+    private List<BoardColumnEntity> boardColumns = new ArrayList<>();
+
+    public List<BoardColumnEntity> getBoardColumns() {
+        return boardColumns;
+    }
+
+    public void setBoard(List<BoardColumnEntity> boardColumnEntities){
+        this.boardColumns = boardColumnEntities;
+    }
+
+    public void setBoardColumns(List<BoardColumnEntity> boardColumns) {
+        this.boardColumns = boardColumns;
+    }
+
+    public void setId(long id) {
+        this.id = id;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public String getName() {
+        return this.name;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public BoardColumnEntity getInitialColumn(){
+        return getFilteredColumn(bc -> bc.getKind().equals(INITIAL));
+    }
+
+    public BoardColumnEntity getCancelColumn(){
+        return getFilteredColumn(bc -> bc.getKind().equals(CANCEL));
+    }
+
+    private BoardColumnEntity getFilteredColumn(Predicate<BoardColumnEntity> filter){
+        return boardColumns.stream()
+                .filter(filter)
+                .findFirst().orElseThrow();
+    }
+}
