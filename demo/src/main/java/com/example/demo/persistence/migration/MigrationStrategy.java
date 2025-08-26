@@ -2,11 +2,10 @@ package com.example.demo.persistence.migration;
 
 import liquibase.Liquibase;
 import liquibase.database.jvm.JdbcConnection;
-import liquibase.exception.DatabaseException;
 import liquibase.exception.LiquibaseException;
 import liquibase.resource.ClassLoaderResourceAccessor;
 import lombok.AllArgsConstructor;
-import lombok.RequiredArgsConstructor;
+
 
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;

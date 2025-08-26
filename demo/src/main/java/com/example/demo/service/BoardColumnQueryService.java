@@ -1,10 +1,7 @@
 package com.example.demo.service;
 
-import com.example.demo.dto.BoardsDetailsDTO;
 import com.example.demo.persistence.dao.BoardColumnDAO;
-import com.example.demo.persistence.dao.BoardDAO;
 import com.example.demo.persistence.entity.BoardColumnEntity;
-import com.example.demo.persistence.entity.BoardEntity;
 import lombok.AllArgsConstructor;
 
 import java.sql.Connection;
